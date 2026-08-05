@@ -7,16 +7,16 @@
     <link rel="stylesheet" href="./assets/styles.css" />
   </head>
   <body>
-
-    <!-- HEADER -->
-    <header class="header">
-        <div class="logo">Monster Hunter</div>
-        <nav class="nav">
-            #Inicio</a>
-            #Monstruos</a>
-            #
-        </nav>
-    </header>
+    <div class="page" id="inicio">
+      <!-- HEADER -->
+      <header class="header">
+          <div class="logo">Monster Hunter</div>
+          <nav class="nav" aria-label="Navegación principal">
+              <a href="#inicio">Inicio</a>
+              <a href="#monstruos">Monstruos</a>
+              <a href="#contacto">Contacto</a>
+          </nav>
+      </header>
 
     <!-- MAIN -->
     <main class="main">
@@ -28,21 +28,30 @@
         </section>
 
         <!-- MONSTRUOS -->
-        <section class="cards">
+        <section class="cards" id="monstruos">
             <div class="card">
+                <img src="./assets/img/rathalos.jpg" alt="Rathalos" />
                 <h3>Rathalos</h3>
                 <p>El rey de los cielos, peligroso y dominante.</p>
             </div>
 
             <div class="card">
+                <img src="./assets/img/nergigante.jpg" alt="Nergigante" />
                 <h3>Nergigante</h3>
                 <p>Un dragón anciano brutal que destruye todo a su paso.</p>
             </div>
 
             <div class="card">
+                <img src="./assets/img/tigrex.jpg" alt="Tigrex" />
                 <h3>Tigrex</h3>
                 <p>Ferocidad pura y ataques devastadores.</p>
             </div>
+        </section>
+
+        <section class="more-info" id="contacto">
+            <h2>Prepárate para la caza</h2>
+            <p>En la Guild encontrarás todo lo necesario para enfrentarte a los monstruos más difíciles. Explora equipo, estrena tácticas y comparte tus mejores hazañas con otros cazadores.</p>
+            <p>Con cada misión completarás más desafíos, desbloquearás nuevas áreas y te convertirás en la leyenda del Nuevo Mundo.</p>
         </section>
 
     </main>
@@ -51,6 +60,26 @@
     <footer class="footer">
         <p>© 2026 Monster Hunter Fan Page</p>
     </footer>
+    </div>
 
+    <script>
+      function updateCardState() {
+        const cards = document.querySelector('.cards');
+        const info = document.querySelector('.more-info');
+        if (!cards || !info) return;
+        const active = window.location.hash === '#monstruos';
+        cards.classList.toggle('active', active);
+        cards.classList.toggle('inactive', !active);
+        info.classList.toggle('hidden', active);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        updateCardState();
+      });
+
+      window.addEventListener('hashchange', function () {
+        updateCardState();
+      });
+    </script>
 </body>
 </html>
